@@ -1,0 +1,43 @@
+[project]
+name = "playwright-python-enterprise-framework"
+version = "0.1.0"
+description = "Enterprise-ready Playwright Python pytest framework with POM, API, Excel-driven execution, logging, and reporting."
+requires-python = ">=3.10"
+dependencies = [
+    "playwright>=1.45.0",
+    "pytest>=8.0.0",
+    "pytest-html>=4.1.1",
+    "pytest-xdist>=3.6.1",
+    "pytest-rerunfailures>=14.0",
+    "pytest-base-url>=2.1.0",
+    "openpyxl>=3.1.2",
+    "PyYAML>=6.0.1",
+    "requests>=2.32.0",
+    "python-dotenv>=1.0.1",
+    "faker>=25.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ruff>=0.5.0",
+]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+addopts = "-ra --strict-markers --strict-config"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+markers = [
+    "smoke: critical user journeys",
+    "regression: broader regression suite",
+    "api: API tests",
+    "ui: UI tests",
+    "data: data validation tests",
+    "test_id(id): maps an automated test to an Excel test case row",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
